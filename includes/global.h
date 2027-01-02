@@ -11,9 +11,14 @@
 */
 enum e_flag
 {
-	FLAG_HELP = 0,		/* -? */
-	FLAG_VERBOSE = 1, /* -v */
-	FLAG_COUNT				/* number of flags: keep it last */
+	FLAG_HELP = 0,					 /* -? */
+	FLAG_VERBOSE = 1,				 /* -v */
+	FLAG_N_PACKETS = 2,			 /* -c N */
+	FLAG_QUIET = 3,					 /* -q */
+	FLAG_NUMERIC_OUTPUT = 4, /* -n */
+	FLAG_TTL = 5,						 /* --ttl=N */
+	FLAG_PAYLOAD_SIZE = 6,	 /* -s N*/
+	FLAG_COUNT							 /* number of flags: keep it last */
 };
 
 /* The two spellings of one option, e.g. "-v" and "--verbose" */
@@ -32,7 +37,11 @@ struct s_flag
 static const struct s_flag g_flags[FLAG_COUNT] = {
 		[FLAG_HELP] = {"-?", "--help"},
 		[FLAG_VERBOSE] = {"-v", "--verbose"},
-};
+		[FLAG_N_PACKETS] = {"-c", "--count="},
+		[FLAG_QUIET] = {"-q", "--quiet"},
+		[FLAG_NUMERIC_OUTPUT] = {"-n", "--numeric"},
+		[FLAG_TTL] = {"", "--ttl="},
+		[FLAG_PAYLOAD_SIZE] = {"-s", "--size="}};
 
 /* -------------------------------------------------------------- messages -- */
 
@@ -48,14 +57,22 @@ static const struct s_flag g_flags[FLAG_COUNT] = {
 
 /* ------------------------------------------------------------ help (-?) -- */
 
-#define MSG_HELP                                       \
-	"Usage: " PROG_NAME " [OPTION...] HOST ...\n"        \
-	"Send ICMP ECHO_REQUEST packets to network hosts.\n" \
-	"\n"                                                 \
-	" Options valid for all request types:\n"            \
-	"\n"                                                 \
-	"  -v, --verbose              verbose output\n"      \
-	"\n"                                                 \
+#define MSG_HELP                                                          \
+	"Usage: " PROG_NAME " [OPTION...] HOST ...\n"                           \
+	"Send ICMP ECHO_REQUEST packets to network hosts.\n"                    \
+	"\n"                                                                    \
+	" Options valid for all request types:\n"                               \
+	"\n"                                                                    \
+	"  -c, --count=NUMBER         stop after sending NUMBER packets\n"      \
+	"  -n, --numeric              do not resolve host addresses\n"          \
+	"      --ttl=N                specify N as time-to-live\n"              \
+	"  -v, --verbose              verbose output\n"                         \
+	"\n"                                                                    \
+	" Options valid for --echo requests:\n"                                 \
+	"\n"                                                                    \
+	"  -q, --quiet                quiet output\n"                           \
+	"  -s, --size=NUMBER          send NUMBER data octets\n"                \
+	"\n"                                                                    \
 	"  -?, --help                 give this help list\n"
 
 /* ------------------------------------------------------- usage errors ---- */
